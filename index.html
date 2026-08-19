@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0b2e, #3a1c40, #6b2d5c);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: #fff;
+        }
+
+        /* Floating Background Elements */
+        .bg-element {
+            position: absolute;
+            pointer-events: none;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .card-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 40px;
+            width: 90%;
+            max-width: 550px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.8s forwards;
+        }
+
+        .step.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Lock Screen Styling */
+        .lock-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #ff9ebb;
+            text-shadow: 0 2px 10px rgba(255, 158, 187, 0.3);
+        }
+
+        .romantic-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ffb7c5;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .pin-input {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid #ff758c;
+            padding: 15px 25px;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.3rem;
+            text-align: center;
+            letter-spacing: 5px;
+            outline: none;
+            width: 80%;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .pin-input:focus {
+            box-shadow: 0 0 15px rgba(255, 117, 140, 0.8);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 65, 108, 0.4);
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.6);
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+            box-shadow: 0 5px 20px rgba(56, 239, 125, 0.4);
+        }
+
+        .btn-yes:hover {
+            box-shadow: 0 8px 25px rgba(56, 239, 125, 0.6);
+        }
+
+        .btn-no {
+            background: linear-gradient(45deg, #8e9eab, #eef2f3);
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        /* Cake & Candles */
+        .cake-container {
+            position: relative;
+            margin: 30px 0;
+            cursor: pointer;
+        }
+
+        .cake {
+            width: 150px;
+            height: 100px;
+            background: #f48fb1;
+            border-radius: 15px 15px 0 0;
+            position: relative;
+            box-shadow: inset 0 -10px 0 #ec407a;
+        }
+
+        .cake::before {
+            content: '';
+            position: absolute;
+            width: 170px;
+            height: 15px;
+            background: #fff;
+            bottom: -15px;
+            left: -10px;
+            border-radius: 10px;
+        }
+
+        .candle {
+            width: 12px;
+            height: 40px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff4081 5px, #ff4081 10px);
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .flame {
+            width: 14px;
+            height: 22px;
+            background: #ffeb3b;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 15px #ffeb3b, 0 0 30px #ff9800;
+            animation: flicker 0.6s infinite alternate;
+        }
+
+        .flame.off {
+            display: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.15) rotate(2deg); }
+        }
+
+        /* Error Text */
+        .error-msg {
+            color: #ff4949;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            min-height: 24px;
+            font-weight: 500;
+        }
+
+        /* Buttons Container */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            width: 100%;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        /* Emojis Display */
+        .emoji-rain {
+            font-size: 2.5rem;
+            line-height: 1.8;
+            word-wrap: break-word;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Shake Animation */
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Hearts -->
+    <div class="bg-element" style="top: 10%; left: 10%; font-size: 30px;">💖</div>
+    <div class="bg-element" style="top: 70%; left: 15%; font-size: 40px;">✨</div>
+    <div class="bg-element" style="top: 20%; right: 12%; font-size: 35px;">🌸</div>
+    <div class="bg-element" style="top: 80%; right: 20%; font-size: 45px;">💕</div>
+
+    <div class="card-container" id="card">
+        
+        <!-- STEP 0: LOCK SCREEN -->
+        <div class="step active" id="step-0">
+            <div class="lock-icon">🔒</div>
+            <h2>Enter Passcode</h2>
+            <p style="margin-bottom: 20px; opacity: 0.8;">Khas apke liye lock lagaya hai ❤️</p>
+            <input type="password" id="pinInput" class="pin-input" placeholder="•••••••••" maxlength="9">
+            <button class="btn" onclick="checkPin()">Unlock Love 🔑</button>
+            <div class="error-msg" id="lockError"></div>
+        </div>
+
+        <!-- STEP 1: CAKE & CANDLE -->
+        <div class="step" id="step-1">
+            <h2>Happy Birthday My Wifey! 🎂</h2>
+            <p style="opacity: 0.9;">Pehle candle blow karein (click on flame) ✨</p>
+            
+            <div class="cake-container" onclick="blowCandle()">
+                <div class="candle">
+                    <div class="flame" id="candleFlame"></div>
+                </div>
+                <div class="cake"></div>
+            </div>
+
+            <p class="romantic-text" id="cakeText" style="display: none;">
+                Happy Birthday Meri Jaan! 🥳❤️
+            </p>
+
+            <button class="btn" id="step1Next" style="display: none;" onclick="nextStep(2)">
+                Next Page ➡️
+            </button>
+        </div>
+
+        <!-- STEP 2: ROMANTIC MESSAGE -->
+        <div class="step" id="step-2">
+            <div style="font-size: 50px; margin-bottom: 10px;">💍</div>
+            <p class="romantic-text">
+                "Jaldi ap meri wife bnny wali ho... ❤️"
+            </p>
+            <p style="margin-bottom: 20px; opacity: 0.9; line-height: 1.6;">
+                Mai bohot lucky hoon ke aap meri life mai ho. Is duniya ki sab se pyari wife ho aap!
+            </p>
+            <button class="btn" onclick="nextStep(3)">Next Page ➡️</button>
+        </div>
+
+        <!-- STEP 3: QUESTION (YES/NO) -->
+        <div class="step" id="step-3">
+            <h2>Ek Chota Sa Sawal... 🙈</h2>
+            <p class="romantic-text" style="font-size: 1.8rem; margin-top: 10px;">
+                Aap mere sath khush toh ho na? 🥺❤️
+            </p>
+            
+            <div class="error-msg" id="noWarning" style="min-height: 40px; font-size: 1rem;"></div>
+
+            <div class="btn-group">
+                <button class="btn btn-yes" onclick="sayYes()">Haan! 🥰</button>
+                <button class="btn btn-no" id="noBtn" onclick="handleNo()">Nahi 😢</button>
+            </div>
+        </div>
+
+        <!-- STEP 4: FINAL CELEBRATION -->
+        <div class="step" id="step-4">
+            <h2>Yayyy! I Love You So Much! ❤️</h2>
+            <p style="margin-bottom: 15px; opacity: 0.9;">Aapki khushi hi meri duniya hai! 🌍✨</p>
+            
+            <div class="emoji-rain">
+                🫠🥰😘🥳🤩🥰❤️🧡💛💙🤎💘🖤💕♥️❣️🫀👀
+            </div>
+
+            <p class="romantic-text" style="margin-top: 20px; font-size: 2rem;">
+                Always & Forever Yours, Arham 💕
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        const CORRECT_PIN = "208910910";
+        let noClickCount = 0;
+
+        // Step navigation
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById(`step-${stepNumber}`).classList.add('active');
+        }
+
+        // Check PIN Lock
+        function checkPin() {
+            const input = document.getElementById('pinInput').value;
+            const error = document.getElementById('lockError');
+            const card = document.getElementById('card');
+
+            if (input === CORRECT_PIN) {
+                error.innerText = "";
+                nextStep(1);
+            } else {
+                error.innerText = "Wrong Passcode! Arham se puchien 😉";
+                card.classList.add('shake');
+                setTimeout(() => card.classList.remove('shake'), 400);
+            }
+        }
+
+        // Blow Candle Logic
+        function blowCandle() {
+            const flame = document.getElementById('candleFlame');
+            const cakeText = document.getElementById('cakeText');
+            const step1Next = document.getElementById('step1Next');
+
+            if (!flame.classList.contains('off')) {
+                flame.classList.add('off');
+                
+                // Trigger Confetti
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+
+                cakeText.style.display = 'block';
+                step1Next.style.display = 'inline-flex';
+            }
+        }
+
+        // Handle "NO" button logic
+        function handleNo() {
+            noClickCount++;
+            const warning = document.getElementById('noWarning');
+            const noBtn = document.getElementById('noBtn');
+            const card = document.getElementById('card');
+
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 400);
+
+            if (noClickCount === 1) {
+                warning.innerText = "Nhi ko dbany ki Koshish na krna wrna Arham nraz ho jaye ga 💔🥺";
+            } else if (noClickCount === 2) {
+                warning.innerText = "No option ni chal rha... Sad emoji 😢💔";
+            } else if (noClickCount === 3) {
+                warning.innerText = "Yeh option ni open hoga, try again 😞💔";
+            } else {
+                warning.innerText = "Seriously try again... Sirf HAAN bolna parega! 😭💔";
+                // Shrink and fade the No button
+                let currentScale = 1 - (noClickCount * 0.15);
+                if (currentScale < 0.2) currentScale = 0;
+                noBtn.style.transform = `scale(${currentScale})`;
+                if(currentScale === 0) noBtn.style.display = 'none';
+            }
+        }
+
+        // Handle "YES" button logic
+        function sayYes() {
+            nextStep(4);
+            
+            // Continuous Confetti Shower
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            })();
+        }
+
+        // Enable Enter Key for PIN input
+        document.getElementById('pinInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPin();
+            }
+        });
+    </script>
+</body>
+</html>
+
